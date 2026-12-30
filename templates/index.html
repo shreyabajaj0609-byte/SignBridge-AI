@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SignBridge AI | Indian Sign Language to Text</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <nav>
+    <a class="brand" href="#home"><span>🤟</span> SignBridge AI</a>
+    <div>
+      <a href="#translator">Translator</a>
+      <a href="#how">How to use</a>
+      <a href="#about">About</a>
+    </div>
+  </nav>
+
+  <header id="home">
+    <p class="tag">Accessibility prototype · Indian Sign Language</p>
+    <h1>From hand signs to text, in real time</h1>
+    <p>SignBridge AI recognises a small set of static ISL signs through your webcam and turns them into text and speech.</p>
+    <a class="button primary" href="#translator">Try the translator</a>
+  </header>
+
+  <main id="translator">
+    <p id="modelInfo" class="banner">Checking the model…</p>
+    <div class="grid">
+      <section class="card">
+        <h2>Camera</h2>
+        <div class="stage">
+          <video id="video" autoplay muted playsinline></video>
+          <div id="placeholder">Camera is off</div>
+        </div>
+        <p id="message" role="status">Press “Start Camera” to begin.</p>
+        <div class="row">
+          <button id="startBtn" class="primary">Start Camera</button>
+          <button id="stopBtn" disabled>Stop Camera</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Recognised sign</h2>
+        <div id="gesture" aria-live="polite">–</div>
+        <div class="meter-label"><span>Confidence</span><span id="confidenceText">0%</span></div>
+        <meter id="confidence" min="0" max="1" low="0.5" high="0.7" optimum="1" value="0"></meter>
+
+        <label for="output"><h2>Your sentence</h2></label>
+        <textarea id="output" rows="4" placeholder="Hold a sign steady to add it here…"></textarea>
+        <div class="row">
+          <button id="spaceBtn">Space</button>
+          <button id="deleteBtn">Delete Last Word</button>
+          <button id="clearBtn">Clear Text</button>
+          <button id="speakBtn" class="primary">🔊 Text-to-Speech</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <section id="how" class="info">
+    <h2>How to use</h2>
+    <ol>
+      <li><b>Start the camera</b> and allow access.</li>
+      <li><b>Show a supported sign</b> with your hand(s) fully in view, in good light.</li>
+      <li><b>Hold it for about a second</b> and it is added to your sentence.</li>
+      <li><b>To repeat a letter</b>, move your hands out of view, then sign again.</li>
+    </ol>
+    <p>Supported signs: <strong id="gestureList">none trained yet</strong></p>
+  </section>
+
+  <section id="about" class="info">
+    <h2>Why it matters</h2>
+    <p>Many Deaf and speech-impaired people face barriers when others do not understand sign language. SignBridge AI is a small step towards easier everyday communication.</p>
+    <p><b>Honest limits:</b> this prototype reads only the static signs it was trained on. It does not understand ISL grammar, movement or facial expressions, and is not a replacement for a qualified interpreter.</p>
+  </section>
+
+  <footer>SignBridge AI · Open source under the MIT licence</footer>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

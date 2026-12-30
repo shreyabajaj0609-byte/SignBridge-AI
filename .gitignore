@@ -1,0 +1,10 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+dataset/
+.env
+.DS_Store
+# Personal hand data and trained models stay on your computer
+dataset/*.csv
+model/*.joblib
