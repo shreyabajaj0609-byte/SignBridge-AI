@@ -67,14 +67,16 @@ def status():
 @app.route("/api/predict", methods=["POST"])
 def predict():
     """Receive one JPEG frame and return what was recognised."""
+    app.logger.info("Prediction request received!")
+
     if request.mimetype != "image/jpeg":
         return jsonify(error="Send a JPEG image."), 415
 
     data = np.frombuffer(request.get_data(), dtype=np.uint8)
     image = cv2.imdecode(data, cv2.IMREAD_COLOR) if data.size else None
     if image is None:
+        app.logger.error("Could not decode incoming JPEG image")
         return jsonify(error="The image could not be read."), 400
-
     try:
         with detector_lock:
             features, hand_count, _ = extract_features(detector, image)
