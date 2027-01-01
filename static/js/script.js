@@ -3,7 +3,7 @@ const $ = (id) => document.getElementById(id);
 const video = $("video"), output = $("output"), message = $("message");
 const canvas = document.createElement("canvas");
 
-const FRAME_GAP_MS = 150;   // pause between frames
+const FRAME_GAP_MS = 1000;   // pause between frames
 const HOLD_MS = 1000;       // how long a sign must be steady before it is typed
 
 let stream = null;
