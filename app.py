@@ -64,6 +64,7 @@ def status():
     return jsonify(model_ready=bundle is not None, gestures=labels)
 
 
+
 @app.route("/api/predict", methods=["POST"])
 def predict():
     """Receive one JPEG frame and return what was recognised."""
@@ -74,12 +75,17 @@ def predict():
 
     data = np.frombuffer(request.get_data(), dtype=np.uint8)
     image = cv2.imdecode(data, cv2.IMREAD_COLOR) if data.size else None
+
     if image is None:
         app.logger.error("Could not decode incoming JPEG image")
         return jsonify(error="The image could not be read."), 400
+
     try:
         with detector_lock:
             features, hand_count, _ = extract_features(detector, image)
+
+        app.logger.info("Incoming image dimensions: %s", image.shape)
+        app.logger.info("Detected hands: %s", hand_count)
 
         if features is None:
             return jsonify(state="no_hand", label=None, confidence=0, hands=0)
@@ -89,8 +95,14 @@ def predict():
             return jsonify(state="no_model", label=None, confidence=0, hands=hand_count)
 
         label, confidence = classify(bundle, features)
-        return jsonify(state="recognised" if label else "unknown",
-                       label=label, confidence=confidence, hands=hand_count)
+
+        return jsonify(
+            state="recognised" if label else "unknown",
+            label=label,
+            confidence=confidence,
+            hands=hand_count
+        )
+
     except Exception:
         app.logger.exception("Prediction failed")
         return jsonify(error="Prediction failed. Check the terminal."), 500
